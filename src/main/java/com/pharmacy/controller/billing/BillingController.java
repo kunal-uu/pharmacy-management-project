@@ -7,9 +7,9 @@ import com.pharmacy.service.billing.BillingService;
 import java.sql.Connection;
 import java.util.List;
 import java.util.Scanner;
-
+import com.pharmacy.exception.GlobalExceptionHandler;
 public class BillingController {
-
+	
     private BillingService service;
     private Scanner sc = new Scanner(System.in);
     private void generateInvoice() {
@@ -23,7 +23,7 @@ public class BillingController {
 
             service.generateInvoice(pid, amt);
 
-            System.out.println("✅ Invoice created");
+            System.out.println("----Invoice created-----");
 
         } catch (Exception e) {
             com.pharmacy.exception.GlobalExceptionHandler.handleException(e);
@@ -38,10 +38,11 @@ public class BillingController {
 
             service.processPayment(pid);
 
-            System.out.println("✅ Payment updated");
+            System.out.println("----Payment updated-----");
 
         } catch (Exception e) {
-            com.pharmacy.exception.GlobalExceptionHandler.handleException(e);
+        	GlobalExceptionHandler geh=new GlobalExceptionHandler();
+            geh.handleException(e);
         }
     }
 
